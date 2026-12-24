@@ -24,7 +24,10 @@ if(M=='scan'){for(const[k,pg]of[['a',22],['b',23]]){await go(pg);await p.waitFor
   // small hints must fit into their squares
   console.log('hints too big:',JSON.stringify(await p.$$eval(`#g${k} .h span`,x=>x.filter(e=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1).map(e=>e.textContent))));
   await p.tap(`#g${k} button:not(.h)`);console.log('keyboard ready:',await p.evaluate(()=>document.activeElement.matches('#play input')));
-  await p.setViewportSize({width:360,height:350});await p.waitForTimeout(200);
+  const kb=()=>p.$eval('#play .kbd',e=>Math.round(e.getBoundingClientRect().height)),foc=()=>p.evaluate(()=>document.activeElement.matches('#play input'));
+  await p.screenshot({path:O+'kb_'+k+'.png'});const h0=await kb();await p.evaluate(()=>document.activeElement.blur());await p.tap('#play .kbd');console.log('Keyboard button:',h0,'px high, tap opens typing:',await foc());
+  await p.evaluate(()=>{window.B=0;document.querySelector('#play input').addEventListener('focus',()=>B++)});await p.tap('#play .area button:not(.h)');console.log('square tapped after closing the keyboard, asked again:',await p.evaluate(()=>B));
+  await p.setViewportSize({width:360,height:350});await p.waitForTimeout(200);console.log('button hidden while keyboard is open:',await kb()<=1,'| still typing:',await foc());
   await pick(W[0]);await p.keyboard.type('q');await p.keyboard.press('Backspace');console.log('after delete:',JSON.stringify(await letters()));
   await p.keyboard.insertText('ж');console.log('Kazakh/Russian letter:',await hint());await p.tap('#play .help');console.log('help:',await letters());
   let hid=0;for(const w of W){await pick(w);await p.keyboard.type(w[0].toLowerCase());hid+=await p.evaluate(()=>{const c=document.querySelector('#play .cur'),a=document.querySelector('#play .area').getBoundingClientRect();if(!c)return 0;const r=c.getBoundingClientRect();return r.top<a.top-1||r.bottom>a.bottom+1})}
