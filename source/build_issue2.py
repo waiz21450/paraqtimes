@@ -201,4 +201,7 @@ foot=one[one.index('<body>\n<svg'):one.index("</body></html>'''")]
 foot=foot.replace('<body>','<body>\n<div id="play" role="dialog" aria-label="Scanword" hidden><div class="bar"><button class="done" type="button">Done</button><p aria-live="polite"></p><button class="help" type="button">Help</button><input type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next" aria-label="Type a letter"></div><div class="area"></div></div>',1)
 html=head+'<style>'+css+'</style>\n</head>\n'+foot.replace('{body}',body).replace('{lib}',lib).replace('{js}',js)+'</body></html>'
 assert 'Issue 1' not in html
+# the address of this issue; the Telegram preview needs its own link and cover. SITE=main builds it for the main address
+if os.environ.get('SITE')!='main':
+    b='https://waiz21450.github.io/paraqtimes/';assert html.count('content="'+b)==2;html=html.replace('content="'+b,'content="'+b+'issue-2/')
 open(sys.argv[1],'w').write(html);print(len(html)//1024,'KB')
