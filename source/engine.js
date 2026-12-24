@@ -79,15 +79,27 @@ start();const hot=window.claude?.hot;if(hot?.ready)hot.ready(d=>{if(d?.text)star
 /* the book: every page is drawn at 380 x 620 and scaled to fit the screen */
 const book=$('book'),desk=$('desk'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,typing=()=>/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName);
 const size=()=>{const gap=innerWidth<640?0:28;book.style.width=desk.clientWidth-gap*2+'px';book.style.height=desk.clientHeight-gap+'px'};size();
-/* taps on controls must not start a page turn */
-document.querySelectorAll('.page').forEach(p=>['mousedown','touchstart'].forEach(t=>p.addEventListener(t,e=>{if(e.target.closest('button,a,input,textarea,label'))e.stopPropagation()},{passive:true})));
 const N=document.querySelectorAll('.page').length,at=Math.min(N,Math.max(1,+(location.hash.match(/^#page-(\d+)$/)||[])[1]||1))-1;
-const flip=new St.PageFlip(book,{width:380,height:620,size:'stretch',minWidth:320,maxWidth:560,minHeight:200,maxHeight:914,showCover:true,usePortrait:true,autoSize:false,drawShadow:true,maxShadowOpacity:.45,flippingTime:still?1:800,startPage:at,mobileScrollSupport:false,swipeDistance:24,disableFlipByClick:true});
+const flip=new St.PageFlip(book,{width:380,height:620,size:'stretch',minWidth:320,maxWidth:560,minHeight:200,maxHeight:914,showCover:true,usePortrait:true,autoSize:false,drawShadow:true,maxShadowOpacity:.45,flippingTime:still?1:800,startPage:at,mobileScrollSupport:false,useMouseEvents:false,disableFlipByClick:true});
 flip.loadFromHTML(document.querySelectorAll('.page'));
-const fc=flip.getFlipController?.()||flip.flipController,stop0=fc.stopMove.bind(fc);
+const fc=flip.getFlipController?.()||flip.flipController;
 /* the library blocks backward turns when page taps are off, so allow them for this one call */
 const back0=fc.flipPrev.bind(fc),st=flip.getSettings();fc.flipPrev=c=>{st.disableFlipByClick=false;try{back0(c)}finally{st.disableFlipByClick=true}};
-fc.stopMove=()=>{const r=flip.getBoundsRect(),p=fc.calc?.getPosition();if(p&&flip.getOrientation()=='portrait'&&p.x>0&&p.x<r.pageWidth*.68)fc.animateFlippingTo(p,{x:-r.pageWidth,y:fc.calc.getCorner()=='bottom'?r.height:0},true);else stop0()};
+/* swipes: the library guesses the direction from where the finger is, and gets it wrong at normal speed.
+   Here the direction comes from the way the finger moves, and the page edge follows it. */
+let drag=null;const rect=()=>{const r=flip.getBoundsRect(),two=flip.getOrientation()=='landscape';return{l:r.left+(two?0:r.pageWidth),r:r.left+2*r.pageWidth,t:r.top,h:r.height,w:r.pageWidth}};
+book.addEventListener('mousedown',e=>{if(!e.target.closest('button,a,input,textarea,label'))e.preventDefault()});
+book.addEventListener('pointerdown',e=>{if(e.isPrimary===false){if(drag&&drag.dir)end(false);drag=null;return}if(e.button||flip.getState()!='read'||e.target.closest('input,textarea,label,.kb,.grid'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,dir:0,dx:0}});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!=drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y,i=flip.getCurrentPageIndex(),b=rect();
+if(!drag.dir){if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)){drag=null;return}if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;
+drag.dir=dx<0?1:-1;if(drag.dir>0?$('next').disabled:i==0){drag=null;return}drag.y0=Math.min(b.t+b.h-3,Math.max(b.t+3,e.clientY-book.getBoundingClientRect().top));$('def').hidden=true;
+fc.fold({x:drag.dir>0?b.r-3:b.l+3,y:drag.y0})}
+drag.dx=dx;const go=Math.max(3,dx*-drag.dir);fc.fold({x:drag.dir>0?b.r-go:b.l+go,y:drag.y0})});
+/* a swipe that starts on a button turns the page and does not press the button */
+let swiped=0;addEventListener('click',e=>{if(Date.now()-swiped<350){e.stopPropagation();e.preventDefault()}},true);
+const end=turn=>{const c=fc.getCalculation?.()||fc.calc;drag=null;if(!c)return;const w=rect().w,p=c.getPosition(),y=c.getCorner()=='bottom'?rect().h:0;fc.animateFlippingTo(p,{x:turn?-w:w,y},turn)};
+addEventListener('pointerup',e=>{if(!drag||e.pointerId!=drag.id)return;if(drag.dir){if(e.target.closest?.('button,a'))swiped=Date.now();end(drag.dx*-drag.dir>30)}else drag=null});
+addEventListener('pointercancel',e=>{if(!drag||e.pointerId!=drag.id)return;drag.dir?end(false):drag=null});
 const centre=()=>{const i=flip.getCurrentPageIndex(),w=flip.getOrientation()=='landscape'?flip.getBoundsRect().pageWidth/2:0;book.style.transform=w&&i==0?`translateX(${-w}px)`:w&&i>=N-1?`translateX(${w}px)`:''};
 flip.on('changeState',e=>{if(e.data=='flipping')book.style.transform='';else if(e.data=='read')centre()});
 const fit=()=>book.style.setProperty('--k',flip.getBoundsRect().pageWidth/380);
