@@ -8,7 +8,7 @@ def r(a,b,n=1):
     global js
     assert js.count(a)==n,(a[:70],js.count(a)); js=js.replace(a,b)
 b64=lambda b,m:f'data:image/{m};base64,'+base64.b64encode(b).decode()
-names=['cover','phone','friends','mic','coins','helmet','letter','cake','night','back','plan']
+names=['cover','phone','friends','mic','coins','helmet','letter','cake','night','back','plan','snowman']
 def photo(n):
     p=S+f'img/{n}.jpg'
     im=Image.open(p).convert('RGB');w=820
@@ -58,7 +58,7 @@ pg('paper','<p class="kick">An example we made up</p><div class="let"><p>Dear Ad
 pg('','<h2>You\'re the one who chooses</h2><p>It\'s late. You still have 200 letters to read, and your tea is cold. Which first sentence wakes you up?</p><div class="opts" id="adm"></div><p class="fb" id="admF" aria-live="polite"></p>','Next stop: university')
 pg('','<h2>Say it better</h2><ul class="fix"><li><s>I am very hardworking.</s><b>I repaired the same robot eleven times.</b></li><li><s>I love biology.</s><b>I keep three notebooks about birds.</b></li><li><s>Your university is the best.</s><b>I want to join your first-year river project.</b></li><li><s>I want to be successful.</s><b>I want to design safer bridges.</b></li></ul><h2>And what about AI?</h2><p>Use it like a '+g('coach','a person who helps you practise and improve')+': "Which part isn\'t clear?" is a great question. "Write my letter" isn\'t. It has never met you, and universities may have rules about it. Read them first.</p>','Next stop: university')
 pg('','<h2>Your turn: the first lines</h2><p>One moment. Where are you? What just happened?</p><label for="letter">Write two or three sentences</label><textarea id="letter" style="height:158px"></textarea><div class="row"><button class="b" data-copy="letter">Copy my text</button><span id="letterC" aria-live="polite"></span></div><p class="hint">Your text stays on this device.</p><div class="box"><h3>Coming up on this page</h3><p><b>Issue 2:</b> the personal essay<br><b>Issue 3:</b> your first CV</p></div>','Next stop: university')
-full('cake','Brain break','<p class="lead">A stolen cake, two word ladders, a very broken chat and a story that you control.</p><p id="score"></p>','Games','sky')
+full('cake','Brain break','<p class="lead">A stolen cake, two word ladders, a very broken chat, a story that you control and a mystery.</p><p id="score"></p>','Games','sky')
 pg('','<h2>Who took the cake?</h2><p>Somebody took a big slice from the teachers\' room. It was one of these four. <b>Only one of them is telling the truth.</b> Tap a face.</p><div class="sus" id="sus"></div><p class="fb" id="susF" aria-live="polite"></p><button class="b alt" id="hint">Give me a hint</button>','Games')
 pg('','<h2>Word ladder: from cold to warm</h2><p>Change <b>one letter</b> at each step to make a new word. The clues will help.</p><div id="lad0"></div>','Games')
 pg('','<h2>Word ladder: from mask to face</h2><p>Same rules, one letter at each step. This one is harder.</p><div id="lad1"></div>','Games')
@@ -66,8 +66,10 @@ pg('blue','<h2>Fix the chat</h2><p>Tap the wrong word: <b>six mistakes</b>, two 
 pg('blue','<h2>The chat goes on</h2><div class="chat" id="chatB"></div><p class="fb" id="chatG" aria-live="polite"></p>','Games')
 full('night','Don\'t tell Aigerim','<p class="lead">One evening, one group chat, and a few seconds to decide. What happens next is up to you.</p><p>There are five endings. Can you find them all?</p>','Games')
 pg('','<h2>Choose your ending</h2><div id="tale" aria-live="polite"></div>','Games')
+pg('half',im('snowman','','bleed')+'<h1>The Snowman Mystery</h1><p class="lead">On Monday morning there was a big snowman in the school yard.</p><p>The first snow of the winter began on <b>Sunday at 9 p.m.</b> and stopped at midnight. Four students talked about the snowman. One of their stories is strange.</p>','Games')
+pg('snug','<h2>Whose story can\'t be true?</h2><dl class="steps"><dt>Aruzhan</dt><dd>"I came at half past seven. It was already there."</dd><dt>Syrym</dt><dd>"I heard somebody laughing in the yard at ten in the evening."</dd><dt>Ermek</dt><dd>"I saw it on Sunday at six, when I was walking home."</dd><dt>Aigerim</dt><dd>"I didn\'t see it. I was at home all Sunday."</dd></dl><p>How do you know? Tell a friend: <i>It can\'t be true, because …</i></p><div class="how"><h3>No button this time!</h3><p>The answer: <b>issue 2, Friday 8 January</b>.</p></div>','Games')
 pg('full sky backp',f'<div class="low"><h1>That\'s the last page. Now switch your phone off.</h1><p class="lead">See you in issue 2.</p><button class="b" data-go="0">Back to the front page</button><p class="hint">ParaQ Times, Bilim-Innovation Lyceum. The photographs are AI-generated images made with Canva. They don\'t show real students or our school.</p></div>','','back')
-assert len(P)==42,len(P)
+assert len(P)==44,len(P)
 secs={}
 for i,(c,h,x,b) in enumerate(P):
     k=x.replace(', no spoilers','')
@@ -80,10 +82,10 @@ T['Games']='15 min play';T['Speak up']='10 min, with speaking'
 first={v[0]:T[k] for k,v in secs.items()}
 clock='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 def page(i,c,h,x,b):
-    hd=f'<div class="hd"><span>{x or "ParaQ Times"}</span><span class="time">{clock+first[i] if i in first else "ParaQ Times" if x else "Issue 1"}</span></div>' if i not in(0,41) else ''
-    return f'<div class="page"><section class="in {c}" aria-label="Page {i+1}">{f"<div class=bg><div class=im-{b}></div></div>" if b else ""}{hd}<div class="c">{h}</div>{"" if i in(0,41) else f"<div class=fo>{i+1}</div>"}</section></div>\n'
+    hd=f'<div class="hd"><span>{x or "ParaQ Times"}</span><span class="time">{clock+first[i] if i in first else "ParaQ Times" if x else "Issue 1"}</span></div>' if i not in(0,43) else ''
+    return f'<div class="page"><section class="in {c}" aria-label="Page {i+1}">{f"<div class=bg><div class=im-{b}></div></div>" if b else ""}{hd}<div class="c">{h}</div>{"" if i in(0,43) else f"<div class=fo>{i+1}</div>"}</section></div>\n'
 body=''.join(page(i,*p) for i,p in enumerate(P))
-toc=[('plan','Make a plan you\'ll keep','New Year'),('phone','Who are you when your phone is off?','Cover story'),('friends','How to say no and keep your friend','Real talk'),('mic','Say it out loud','Speak up'),('coins','Money for good marks?','The debate'),('helmet','Wonder: the book or the film?','Culture'),('letter','The letter that opens doors','Next stop: university'),('cake','Brain break: four games','Games')]
+toc=[('plan','Make a plan you\'ll keep','New Year'),('phone','Who are you when your phone is off?','Cover story'),('friends','How to say no and keep your friend','Real talk'),('mic','Say it out loud','Speak up'),('coins','Money for good marks?','The debate'),('helmet','Wonder: the book or the film?','Culture'),('letter','The letter that opens doors','Next stop: university'),('cake','Brain break: five games','Games')]
 toc=[[a,b,c,secs[c][0]+1] for a,b,c in toc]
 css='''
 :root{color-scheme:light;--ink:#10233f;--navy:#04234b;--gold:#c79a45;--paper:#fbf8f1;--tint:#f1e4c6;--blue:#dde6f0;--line:#04234b}
@@ -139,6 +141,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px;border-top:2px solid 
 #def{position:fixed;left:50%;bottom:68px;transform:translateX(-50%);width:min(92vw,420px);background:#fffdf7;color:var(--ink);border:1px solid var(--gold);padding:12px 16px;box-shadow:0 6px 24px rgba(0,0,0,.45);z-index:50}
 @media(prefers-reduced-motion:reduce){#book{transition:none}}
 '''.replace('GRAIN',grain)+imgcss
+assert js.count("' of 4.'")==1;js=js.replace("' of 4.'","' of 4. The mystery is still open!'")
 js=re.sub(r"const pages=\[.*?\]\];",lambda m:'const pages='+json.dumps(toc)+';',js,count=1,flags=re.S)
 js=re.sub(r"const mins=\{.*?\};",lambda m:'const mins='+json.dumps(T)+';',js,count=1)
 r("unmuted1","paraq1",2)

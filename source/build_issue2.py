@@ -67,12 +67,16 @@ scan=lambda k,t:pg('blue scan',f'<h2>{t}</h2><div class="sw" id="g{k}"></div><p 
 scan('a','Scanword 1');scan('b','Scanword 2')
 pg('snug','<h2>Four friends, four plans</h2><p>Four different plans. Who does what?</p><ol class="cl"><li>Syrym\'s plan isn\'t cooking or reading.</li><li>Aruzhan is afraid of the cooker, and she hasn\'t got a guitar.</li><li>When the runner comes home, Ermek and Aruzhan are still asleep.</li><li>Aigerim does her plan at home.</li><li>Ermek isn\'t interested in music.</li></ol><div id="lg"></div><div class="row"><button class="b" id="lgB">Check</button><button class="b alt" id="lgH">Hint</button></div><p class="fb" id="lgF" aria-live="polite"></p>',G)
 
+# the answer to the mystery of issue 1 and a new mystery: both come from PRIVATE.json until the issue is out
+my=priv.get('mystery') or []
+for h in my: pg('snug',h,G)
+
 bd=priv.get('birthdays') or [['Name apay','who …'],['Name agay','who …']]
 orn='<svg class="orn" viewBox="0 0 130 12" aria-hidden="true"><path d="M0 6H50M80 6H130" stroke="currentColor"/><path d="M65 1l5 5-5 5-5-5z" fill="currentColor"/></svg>'
 pet=''.join(f'<i class="pt" style="left:{(i*37%14) if i%2 else 84+i*29%14}%;width:{9+i*5%8}px;height:{7+i*4%6}px;background:{["#f4a6a0","#f7c6bd","#fbe3cf","#e98a86"][i%4]};--x:{i*17%30-15}px;--r:{200+i*97%400}deg;animation-duration:{9+i*3%8}s;animation-delay:-{i*2.3%9:.1f}s"></i>' for i in range(12))
 pg('bday','<div class="card"><h1>Happy<br>Birthday!</h1><p class="say">We congratulate these people, who had birthdays this week:</p>'+orn+'<ul>'+''.join(f'<li>{n}<small>{t}</small></li>' for n,t in bd)+'</ul>'+orn+'<p class="wish">Good health, warm words and happy days to you all!</p></div>'+pet,B)
 pg('full sky backp','<div class="low"><h1>Last page. Not the end.</h1><p class="lead">Missed a day this week? Start again tonight. See you in issue 3.</p><button class="b" data-go="0">Back to the front page</button><p class="hint">ParaQ Times, Bilim-Innovation Lyceum. The photographs are AI-generated images made with Canva. They don\'t show real people or our school.</p></div>','','night')
-N=len(P);assert N==30,N
+N=len(P);assert N==30+len(my) and N%2==0,N
 
 secs={}
 for i,(c,h,x,b) in enumerate(P):
