@@ -17,16 +17,21 @@ if(M=='swipe'){const s=await c.newCDPSession(p),T=(t,x)=>s.send('Input.dispatchT
   await go(4);await sw('slow fwd (5)',330,40,30);await sw('fast fwd (6)',330,60,0);await sw('back (5)',40,330,30);await sw('tiny (5)',200,190,20);
   await p.tap('.toc');await p.waitForTimeout(1300);console.log('contents (2)',await num());await go(26);await p.tap('.backp .b');await p.waitForTimeout(1300);console.log('front (1)',await num());
   for(const i of[1,6,10]){await go(2);const want=await p.textContent(`#toc button:nth-child(${i}) em`);await p.tap(`#toc button:nth-child(${i})`);await p.waitForTimeout(1400);console.log('toc',i,want,'->',await num())}}
-if(M=='scan'){for(const[k,pg]of[['a',22],['b',23]]){await go(pg);
-  const D=await p.evaluate(()=>{const t=[...document.scripts].map(s=>s.textContent).find(t=>t.includes('const scans='));return JSON.parse(t.match(/const scans=(\{.*?\});\n/s)[1])});
-  const select=w=>p.evaluate(([k,x,y,t])=>{const e=document.querySelector(`#g${k} [data-p="${x},${y}"]`);for(let n=0;n<4;n++){e.click();if(document.getElementById('c'+k).textContent.includes(t))return true}return false},[k,w[2],w[3],w[1]]);
-  for(const w of D[k].words){if(!await select(w))console.log('NO CLUE',w[0]);await chk('clue '+w[0])}
-  await p.screenshot({path:O+'scan_'+k+'1.png'});
-  const w0=D[k].words[0];await p.tap(`#g${k} [data-p="${w0[2]},${w0[3]}"]`);await p.tap(`#k${k} [data-k=Q]`);await p.tap(`#k${k} [data-k=del]`);await p.tap(`#k${k} [data-k=help]`);
-  console.log('typed by tap, still page',await num(),'| filled',await p.$$eval(`#g${k} span`,x=>x.filter(e=>e.textContent).length));
-  for(const w of D[k].words)for(let i=0;i<w[0].length;i++)await p.evaluate(([k,x,y,t,c])=>{const e=document.querySelector(`#g${k} [data-p="${x},${y}"]`);for(let n=0;n<4;n++){e.click();if(document.getElementById('c'+k).textContent.includes(t))break}document.querySelector(`#k${k} [data-k="${c}"]`).click()},[k,w[2]+(w[4]?0:i),w[3]+(w[4]?i:0),w[1],w[0][i]]);
-  await chk('scan '+k);console.log('scan',k,D[k].words.length,await p.textContent('#c'+k),'| green',await p.$$eval(`#g${k} .ok`,x=>x.length),'of',await p.$$eval(`#g${k} button`,x=>x.length));
-  await p.screenshot({path:O+'scan_'+k+'.png'})}}
+if(M=='scan'){for(const[k,pg]of[['a',22],['b',23]]){await go(pg);await p.waitForTimeout(500);await p.screenshot({path:O+'scan_'+k+'1.png'});
+  const D=await p.evaluate(()=>{const t=[...document.scripts].map(s=>s.textContent).find(t=>t.includes('const scans='));return JSON.parse(t.match(/const scans=(\{.*?\});\n/s)[1])}),W=D[k].words;
+  const hint=()=>p.textContent('#play .bar p'),letters=()=>p.$$eval('#play .area b',x=>x.map(e=>e.textContent).join(''));
+  const pick=async w=>{const q=`#play [data-p="${w[1]},${w[2]}"]`;for(let n=0;n<4;n++){await p.tap(q);const h=await hint();if(h.includes((w[3]?'down':'across'))&&h.includes(w[0].length+' letters'))return}console.log('NOT SELECTED',w[0])};
+  // small hints must fit into their squares
+  console.log('hints too big:',JSON.stringify(await p.$$eval(`#g${k} .h span`,x=>x.filter(e=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1).map(e=>e.textContent))));
+  await p.tap(`#g${k} button:not(.h)`);console.log('keyboard ready:',await p.evaluate(()=>document.activeElement.matches('#play input')));
+  await p.setViewportSize({width:360,height:350});await p.waitForTimeout(200);
+  await pick(W[0]);await p.keyboard.type('q');await p.keyboard.press('Backspace');console.log('after delete:',JSON.stringify(await letters()));
+  await p.keyboard.insertText('ж');console.log('Kazakh/Russian letter:',await hint());await p.tap('#play .help');console.log('help:',await letters());
+  let hid=0;for(const w of W){await pick(w);await p.keyboard.type(w[0].toLowerCase());hid+=await p.evaluate(()=>{const c=document.querySelector('#play .cur'),a=document.querySelector('#play .area').getBoundingClientRect();if(!c)return 0;const r=c.getBoundingClientRect();return r.top<a.top-1||r.bottom>a.bottom+1})}
+  console.log('scanword',k,W.length,'words |',await hint(),'| green',await p.$$eval('#play .area .ok',x=>x.length),'of',await p.$$eval('#play .area button:not(.h)',x=>x.length),'| square hidden by the keyboard:',+hid);
+  await p.setViewportSize({width:360,height:640});await p.screenshot({path:O+'scan_'+k+'.png'});await p.tap('#play .done');await p.waitForTimeout(600);
+  console.log('closed, page',await num(),'| letters on the page',await p.$$eval(`#g${k} .ok`,x=>x.length));await go(pg);await p.waitForTimeout(400);console.log('saved after reopening:',await p.$$eval(`#g${k} .ok`,x=>x.length));
+  const s=await c.newCDPSession(p),T=(t,x)=>s.send('Input.dispatchTouchEvent',{type:t,touchPoints:t=='touchEnd'?[]:[{x,y:300}]});await T('touchStart',300);for(let i=1;i<9;i++){await T('touchMove',300-i*25);await p.waitForTimeout(16)}await T('touchEnd');await p.waitForTimeout(1200);console.log('swipe over the squares -> page',await num(),'| opened by mistake:',await p.isVisible('#play'))}}
 if(M=='inter'){await go(6);for(const v of['well','ill','lost']){await p.tap(`#doc [data-v=${v}]`);await chk('doc '+v)}
   await go(15);for(let i=0;i<4;i++){for(const a of[1,2,3]){await p.tap(`#spO button:nth-child(${a})`);await chk('sp'+i+a)}if(!await p.isVisible('#spN'))console.log('NO NEXT',i);await p.screenshot({path:O+'sp'+i+'.png'});await p.tap('#spN')}
   await go(17);for(const v of['yes','no','mid']){await p.tap(`#vote [data-v=${v}]`);await chk('vote '+v)}await p.screenshot({path:O+'vote.png'});

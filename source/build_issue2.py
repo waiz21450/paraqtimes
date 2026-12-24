@@ -57,8 +57,8 @@ ev=priv.get('events')
 rows=''.join(f'<tr><th>{d}</th><td>{e}</td><td>{r}</td></tr>' for d,e,r in ev) if ev else ''.join(f'<tr><th>{d}</th><td class="wait">coming soon</td><td class="wait">…</td></tr>' for d in 'Monday Tuesday Wednesday Thursday Friday Saturday'.split())
 pg('','<h1>Next week at school</h1><p class="lead">11–16 January</p><p>Look, plan, get ready. Your future self says thank you.</p><table class="wk"><thead><tr><th>Day</th><th>What\'s on</th><th>Get ready</th></tr></thead><tbody>'+rows+'</tbody></table><p class="tip"><b>Word of the week: deadline.</b> The last day or time to finish something. "The deadline is Friday" means Friday, not Saturday morning.</p>',W)
 
-scan=lambda k,t:pg('blue scan',f'<h2>{t}</h2><div class="grid" id="g{k}"></div><p class="clue" id="c{k}" aria-live="polite"></p><div class="kb" id="k{k}"></div>',G)
-scan('a','Scanword 1: a new start');scan('b','Scanword 2: at school')
+scan=lambda k,t:pg('blue scan',f'<h2>{t}</h2><div class="sw" id="g{k}"></div><p class="clue">Tap any square and type.</p>',G)
+scan('a','Scanword 1');scan('b','Scanword 2')
 pg('snug','<h2>Four friends, four plans</h2><p>Four different plans. Who does what?</p><ol class="cl"><li>Syrym\'s plan isn\'t cooking or reading.</li><li>Aruzhan is afraid of the cooker, and she hasn\'t got a guitar.</li><li>When the runner comes home, Ermek and Aruzhan are still asleep.</li><li>Aigerim does her plan at home.</li><li>Ermek isn\'t interested in music.</li></ol><div id="lg"></div><div class="row"><button class="b" id="lgB">Check</button><button class="b alt" id="lgH">Hint</button></div><p class="fb" id="lgF" aria-live="polite"></p>',G)
 
 bd=priv.get('birthdays') or [['Name apay','who …'],['Name agay','who …']]
@@ -89,12 +89,18 @@ css=re.search(r"css='''(.*?)'''",one,flags=re.S)[1].replace('GRAIN',grain)+imgcs
 .hero.im-cover{background-position:50% 24%!important}#vote button{padding-top:8px;padding-bottom:8px;min-height:42px}
 .oly .kick{color:#f3d796}.oly h1{font-size:40px}.luck{background:rgba(255,255,255,.09);border:1px solid var(--gold);padding:12px 15px;margin:14px 0}.luck h3{color:#f3d796}.luck p{margin:0;line-height:1.6}
 .wk{margin:12px 0}.wk .wait{opacity:.55;font-style:italic}.wk tbody th{width:98px}
-.scan .c{padding:50px 0 34px}.scan h2{padding:0 24px;font-size:23px;margin-bottom:7px}
-.grid{display:grid;grid-template-columns:repeat(10,33px);grid-auto-rows:33px;justify-content:center}
-.grid button{font:700 18px/1 "Source Sans 3",system-ui,sans-serif;text-transform:uppercase;padding:0;margin:0 0 0 -1px;margin-top:-1px;border:1px solid var(--navy);background:#fff;color:var(--ink);position:relative;cursor:pointer;border-radius:0}.grid small{position:absolute;left:2px;top:1px;font:600 9px/1 "Source Sans 3",sans-serif}
-.grid .w{background:#fbeecb}.grid .cur{background:#e9b949}.grid .ok{background:#d5ecd9}.grid .ok.cur{background:#a9d8b3}
-.clue{margin:7px 20px;min-height:42px;line-height:1.3;font-size:15.5px;display:flex;align-items:center;justify-content:center;text-align:center}
-.kb{display:grid;gap:5px;padding:0 5px}.kb div{display:flex;gap:4px;justify-content:center}.kb button{flex:0 1 34px;height:38px;padding:0;border:0;border-radius:4px;background:var(--navy);color:#fff;font:600 16px "Source Sans 3",system-ui,sans-serif;cursor:pointer}.kb .wide{flex-basis:50px;background:#8a6420;font-size:14px}
+.scan .c{padding:50px 0 20px}.scan h2{padding:0 15px;font-size:23px;margin-bottom:6px}.scan .clue{margin:8px 15px 0;font-size:14.5px;text-align:center}
+.sw{--c:50px;--h:46px;display:grid;grid-template-columns:repeat(7,var(--c));grid-auto-rows:var(--h);justify-content:center;font-family:"Source Sans 3",system-ui,sans-serif}
+.sw button{position:relative;padding:0;margin:0 0 -1px -1px;border:1px solid var(--navy);border-radius:0;background-color:#fff;color:var(--ink);cursor:pointer;overflow:hidden;font:700 calc(var(--c)*.5)/1 "Source Sans 3",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.sw .h{background-color:#cfdcee;color:#04234b;display:flex;flex-direction:column}.sw .h span{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;line-height:1.02;letter-spacing:-.01em;padding:0 1px;width:100%}.sw .h span+span{border-top:1px solid #7f95b5}
+.sw .h .on,.sw .h.pic.on{box-shadow:inset 0 0 0 calc(var(--c)*.06) #c8860d;background-color:#f7dc9a}
+.sw .w{background-color:#fdf0c8}.sw .cur{background-color:#efc04d}.sw .bad{background-color:#f7dad3}.sw .ok{background-color:#d5ecd9}.sw .ok.cur{background-color:#a9d8b3}
+.sw svg{position:absolute;width:calc(var(--c)*.2);height:calc(var(--c)*.2);fill:none;stroke:#b06f00;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+#play{position:fixed;left:0;top:0;width:100%;height:100%;z-index:50;background:#dce4f0;display:flex;flex-direction:column}#play[hidden]{display:none}
+#play .bar{flex:none;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;min-height:60px;padding:7px 10px;background:var(--navy);color:#fff}#play .bar p{margin:0;font:600 17px/1.25 "Source Serif 4",Georgia,serif;text-align:center}#play .bar small{display:block;font:400 13.5px/1.3 "Source Sans 3",sans-serif;opacity:.85}
+#play .bar button{min-height:44px;padding:0 13px;border:1px solid #e2bd70;border-radius:4px;background:none;color:#fff;font:600 15px "Source Sans 3",sans-serif;cursor:pointer}#play .bar .done{background:#e2bd70;color:#04234b}
+#play .area{flex:1;min-height:0;overflow:auto;padding:10px 0 24px;overscroll-behavior:contain}
+#play input{position:absolute;left:50%;top:14px;width:2px;height:24px;padding:0;border:0;opacity:.01;font-size:16px}
 .cl li{margin-bottom:4px}.lgr{display:grid;grid-template-columns:62px repeat(4,1fr);gap:4px;align-items:center;margin-bottom:5px;font-size:15px}.lgr button{height:36px;padding:0;border:1px solid var(--navy);border-radius:3px;background:#fff;color:var(--ink);font:600 13.5px "Source Sans 3",system-ui,sans-serif;cursor:pointer}.lgr [aria-pressed=true]{background:var(--navy);color:#fff}#lg+.row{margin-top:8px}
 .bday{background:#f3e6d0;color:#4a2a1c;text-align:center;line-height:1.4}.bday::before{content:"";position:absolute;inset:0;background:var(--fr) 50%/cover}.bday .c{padding:0;overflow:hidden}
 .card{position:absolute;z-index:2;left:51px;top:48%;width:278px;transform:translateY(-50%)}
@@ -105,7 +111,20 @@ css=re.search(r"css='''(.*?)'''",one,flags=re.S)[1].replace('GRAIN',grain)+imgcs
 .pt{position:absolute;top:-24px;border-radius:70% 0 70% 30%;opacity:.9;pointer-events:none;animation:fall linear infinite}@keyframes fall{to{transform:translate(var(--x),680px) rotate(var(--r))}}@media(prefers-reduced-motion:reduce){.pt{display:none}}
 '''
 css=css.replace('var(--fr)','url('+photo('birthday_frame')+')').replace(re.search(r'\.im-frame\{.*?\}\n',css)[0],'.im-frame{background:linear-gradient(135deg,#e98a86,#f3d796)}\n')
-scans={k:json.load(open(S+f'issue2/scan_{k}.json')) for k in 'ab'}
+hint=dict(l.rstrip('\n').split('|') for l in open(S+'issue2/words.txt') if '|' in l)
+PH={'BALL':('guitar','66% 74%','480%'),'DOOR':('handle','22% 48%','270%'),'GUITAR':('guitar','36% 45%','190%'),'PLANT':('cover','50% 27%','170%'),'CHAIR':('chairs','6% 80%','260%'),'CHESS':('guitar','86% 32%','420%')}
+scans={}
+for k in 'ab':
+    d=json.load(open(S+f'issue2/scan_{k}.json'));px,py,pw,ph=d['pic'];d['photo']=next(PH[w[0]] for w in d['words'] if w[4:]==[px,py])
+    # check: no empty square, every hint square has a hint, every run of letters is a word
+    G={}
+    for w in d['words']:
+        for i,c in enumerate(w[0]):
+            q=(w[1]+(0 if w[3] else i),w[2]+(i if w[3] else 0));assert G.setdefault(q,c)==c
+    H={tuple(w[4:]) for w in d['words']}|{(px+a,py+b) for a in range(pw) for b in range(ph)}
+    assert not H&set(G) and len(H)+len(G)==d['cols']*d['rows'];assert len({w[0] for w in d['words']})==len(d['words'])
+    d['words']=[w+[hint[w[0]]] for w in d['words']];scans[k]=d;print('scanword',k,len(d['words']),'words, 0 empty squares')
+assert not {w[0] for w in scans['a']['words']}&{w[0] for w in scans['b']['words']}
 js='''
 {
 const $=i=>document.getElementById(i);
@@ -127,21 +146,42 @@ const sp=[['Your friend shows you a new haircut. You aren\\'t sure about it. He 
 ['A classmate says something new, and you like it.',[['I\\'ve never thought about it that way.',1,'One of the nicest things you can say to someone.'],['As far as I know, yes.',0,'This is for facts that you aren\\'t sure about.'],['Really? No.',0,'That closes the door.']]]];
 let si=0;const showSp=()=>{$('spQ').textContent=sp[si][0];$('spF').textContent='';$('spN').hidden=true;ask($('spO'),'spF',sp[si][1],()=>{$('spN').hidden=false;$('spN').textContent=si<3?'Next':'Start again'})};
 $('spN').onclick=()=>{si=(si+1)%4;showSp()};showSp();
-/* scanwords: tap a square, read the clue, type with the keys on the page */
+/* scanwords: hints are inside the squares; a tap opens a big view and the device's own keyboard */
 const scans='''+json.dumps(scans,ensure_ascii=False)+''';
-Object.entries(scans).forEach(([k,d])=>{const grid=$('g'+k),clue=$('c'+k),cells={},st=S.scan[k]||(S.scan[k]={});let wi=0,pos=0;
-const at=(w,i)=>(w[2]+(w[4]?0:i))+','+(w[3]+(w[4]?i:0));
-const num={};let n=0;d.words.forEach(w=>{const p=at(w,0);num[p]??=++n;for(let i=0;i<w[0].length;i++)(cells[at(w,i)]??={ch:w[0][i],ws:[]}).ws.push([d.words.indexOf(w),i])});
-Object.keys(cells).forEach(p=>{const b=document.createElement('button'),[x,y]=p.split(',');b.style.gridColumn=+x+1;b.style.gridRow=+y+1;b.dataset.p=p;b.innerHTML=(num[p]?`<small>${num[p]}</small>`:'')+'<span></span>';cells[p].el=b;grid.append(b)});
-const good=w=>[...w[0]].every((c,i)=>st[at(w,i)]==c);
-const draw=()=>{const w=d.words[wi],done=d.words.filter(good).length;Object.entries(cells).forEach(([p,c])=>{c.el.className=c.ws.some(q=>good(d.words[q[0]]))?'ok':'';c.el.lastChild.textContent=st[p]||'';c.el.setAttribute('aria-label','Square'+(num[p]?' '+num[p]:'')+', '+(st[p]||'empty'))});
-[...w[0]].forEach((_,i)=>cells[at(w,i)].el.classList.add('w'));cells[at(w,pos)].el.classList.add('cur');
-clue.innerHTML=done==d.words.length?'<b>All '+done+' words! You did it.</b>':`<span><b>${num[at(w,0)]} ${w[4]?'down ↓':'across →'}</b> ${w[1]} (${w[0].length})</span>`;save()};
-grid.onclick=e=>{const b=e.target.closest('button');if(!b)return;const ws=cells[b.dataset.p].ws,i=ws.findIndex(q=>q[0]==wi&&q[1]==pos),nx=i>=0?ws[(i+1)%ws.length]:ws.find(q=>q[0]==wi)||ws[0];[wi,pos]=nx;draw()};
-const key=c=>{const w=d.words[wi];if(c=='del'){const p=at(w,pos);if(st[p])delete st[p];else if(pos){pos--;delete st[at(w,pos)]}}else if(c=='help'){st[at(w,pos)]=w[0][pos];if(pos<w[0].length-1)pos++}else{st[at(w,pos)]=c;if(pos<w[0].length-1)pos++}
-if(c!='del'&&good(w)){const j=d.words.findIndex(q=>!good(q));if(j>=0){let t=wi;do t=(t+1)%d.words.length;while(good(d.words[t]));wi=t;pos=0}}draw()};
-$('k'+k).innerHTML=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map((r,i)=>'<div>'+(i==2?'<button class="wide" data-k="help" aria-label="Show this letter">Help</button>':'')+[...r].map(c=>`<button data-k="${c}">${c}</button>`).join('')+(i==2?'<button class="wide" data-k="del" aria-label="Delete">Del</button>':'')+'</div>').join('');
-$('k'+k).onclick=e=>{const c=e.target.dataset.k;if(c)key(c)};draw()});
+const play=$('play'),pin=play.querySelector('input'),parea=play.querySelector('.area'),pclue=play.querySelector('.bar p'),cx=document.createElement('canvas').getContext('2d');let P=null;
+const fitText=(t,w,h)=>{for(let f=/[a-z]/i.test(t)?15:Math.min(26,h*.62);f>6;f-=.25){cx.font='600 '+f+'px "Source Sans 3",sans-serif';let n=1,x=0,ok=true;for(const q of t.split(' ')){const m=cx.measureText(q+' ').width,b=cx.measureText(q).width;if(b>w){ok=false;break}if(x+b>w){n++;x=0}x+=m}if(ok&&n*f*1.06<=h)return f}return 6};
+const arrow={r:['M1 1l7 4-7 4z','left:1px;top:42%'],d:['M1 1h8L5 8z','left:42%;top:1px'],ur:['M2 0v6h6M6 3l3 3-3 3','left:2px;top:1px'],dr:['M2 10V4h6M6 1l3 3-3 3','left:2px;bottom:1px'],ld:['M0 2h6v6M3 6l3 3 3-3','left:1px;top:2px'],rd:['M10 2H4v6M1 6l3 3 3-3','right:1px;top:2px']};
+const games=Object.fromEntries(Object.entries(scans).map(([k,d])=>{const st=S.scan[k]||(S.scan[k]={}),cell={},hints={},views=[];const g={d,wi:0,pos:0,st};
+const at=(w,i)=>(w[1]+(w[3]?0:i))+','+(w[2]+(w[3]?i:0)),good=w=>[...w[0]].every((c,i)=>st[at(w,i)]==c),full=w=>[...w[0]].every((c,i)=>st[at(w,i)]),locked=p=>cell[p].some(q=>good(d.words[q[0]]));
+d.words.forEach((w,n)=>{(hints[w[4]+','+w[5]]??=[]).push(n);for(let i=0;i<w[0].length;i++)(cell[at(w,i)]??=[]).push([n,i])});Object.values(hints).forEach(h=>h.sort((a,b)=>d.words[a][3]-d.words[b][3]));
+const [px,py,pw,ph]=d.pic;
+const build=box=>{const v={c:{},h:{}};for(let y=0;y<d.rows;y++)for(let x=0;x<d.cols;x++){const p=x+','+y,inPic=x>=px&&x<px+pw&&y>=py&&y<py+ph;if(inPic&&(x!=px||y!=py))continue;const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.dataset.p=p;b.style.gridArea=`${y+1}/${x+1}/span ${inPic?ph:1}/span ${inPic?pw:1}`;
+if(cell[p]){b.innerHTML='<b></b>'+cell[p].filter(q=>!q[1]).map(q=>{const w=d.words[q[0]],hp=w[4]==px&&w[5]==py,l=hp?(x>=px+pw?'l':y>=py+ph?'u':y<py?'b':'e'):w[4]<x?'l':w[5]<y?'u':w[5]>y?'b':'e',a=arrow[w[3]?(l=='u'?'d':l=='l'?'ld':'rd'):(l=='l'?'r':l=='u'?'ur':'dr')];return `<svg viewBox="0 0 10 10" style="${a[1]}"><path d="${a[0]}"/></svg>`}).join('');v.c[p]=b}
+else{b.className='h';b.dataset.h=1;if(inPic){b.classList.add('pic','im-'+d.photo[0]);b.style.backgroundPosition=d.photo[1];b.style.backgroundSize=d.photo[2];b.setAttribute('aria-label','Hint: a photo')}else hints[p].forEach(n=>{const t=d.words[n][6],e=document.createElement('span');e.textContent=t;e.style.fontSize=`calc(var(--c)*${(fitText(t,46,(hints[p].length>1?21.5:43))/50).toFixed(3)})`;b.append(e)});v.h[p]=b}
+box.append(b)}views.push(v)};
+g.done=()=>d.words.filter(good).length;
+g.draw=()=>{const w=d.words[g.wi],on=P==g;views.forEach((v,vi)=>{Object.entries(v.c).forEach(([p,b])=>{b.className=locked(p)?'ok':cell[p].some(q=>full(d.words[q[0]]))?'bad':'';b.firstChild.textContent=st[p]||'';b.setAttribute('aria-label',st[p]||'empty square')});
+Object.entries(v.h).forEach(([p,b])=>{const n=(hints[p]||[]).indexOf(g.wi);if(b.classList.contains('pic'))b.classList.toggle('on',on&&n>=0);else[...b.children].forEach((e,i)=>e.classList.toggle('on',on&&i==n))});
+if(on&&vi){[...w[0]].forEach((_,i)=>v.c[at(w,i)].classList.add('w'));v.c[at(w,g.pos)].classList.add('cur')}});
+if(on){const all=g.done()==d.words.length;pclue.innerHTML='';const s=document.createElement('small');if(all){pclue.textContent='All '+d.words.length+' words! You did it. 🎉'}else{pclue.textContent=w[4]==px&&w[5]==py?'Look at the photo':w[6];s.textContent=(w[3]?'down ↓':'across →')+', '+w[0].length+' letters. '+g.done()+' of '+d.words.length+' done'}pclue.append(s)}save()};
+g.tap=(p,half)=>{if(cell[p]){const c=cell[p],i=c.findIndex(q=>q[0]==g.wi&&q[1]==g.pos),n=P==g&&i>=0?c[(i+1)%c.length]:c.find(q=>q[0]==g.wi)||c[0];g.wi=n[0];g.pos=n[1]}else{const h=hints[p];g.wi=h.length>1&&half?h[1]:h[0];g.pos=0}};
+g.next=()=>{const j=d.words.findIndex(q=>!good(q));if(j<0)return;let t=g.wi;do t=(t+1)%d.words.length;while(good(d.words[t]));g.wi=t;g.pos=0};
+g.type=c=>{const w=d.words[g.wi],p=at(w,g.pos);if(!locked(p))st[p]=c;if(good(w))g.next();else if(g.pos<w[0].length-1)g.pos++;g.draw();g.see()};
+g.back=()=>{const w=d.words[g.wi];let p=at(w,g.pos);if(st[p]&&!locked(p))delete st[p];else if(g.pos){g.pos--;p=at(w,g.pos);if(!locked(p))delete st[p]}g.draw();g.see()};
+g.move=(dx,dy)=>{const w=d.words[g.wi];let[x,y]=at(w,g.pos).split(',').map(Number);do{x+=dx;y+=dy}while(x>=0&&y>=0&&x<d.cols&&y<d.rows&&!cell[x+','+y]);const c=cell[x+','+y];if(c){const n=c.find(q=>d.words[q[0]][3]==(dy?1:0))||c[0];g.wi=n[0];g.pos=n[1];g.draw();g.see()}};
+g.help=()=>{const w=d.words[g.wi],p=at(w,g.pos);if(good(w))return;st[p]='';g.type(w[0][g.pos])};
+g.see=()=>{const w=d.words[g.wi],v=views[1],r=parea.getBoundingClientRect(),b=[v.c[at(w,0)],v.c[at(w,g.pos)],v.c[at(w,w[0].length-1)],v.h[w[4]+','+w[5]]].map(e=>e.getBoundingClientRect()),cu=b[1],t=Math.min(...b.map(q=>q.top)),m=Math.max(...b.map(q=>q.bottom));let go=0;if(t<r.top+4)go=t-r.top-8;else if(m>r.bottom-4)go=Math.min(m-r.bottom+8,t-r.top-8);if(cu.bottom+go*-1>r.bottom)go=cu.bottom-r.bottom+8;if(go)parea.scrollTop+=go};
+g.build=build;g.box=document.createElement('div');g.box.className='sw';document.fonts.ready.then(()=>{build($('g'+k));build(g.box);g.draw()});return[k,g]}));
+const vv=window.visualViewport,sizePlay=()=>{if(!P)return;const h=vv?vv.height:innerHeight;play.style.top=(vv?vv.offsetTop:0)+'px';play.style.height=h+'px';const c=Math.min(58,Math.floor((innerWidth-10)/7));P.box.style.setProperty('--c',c+'px');P.box.style.setProperty('--h',Math.round(c*.92)+'px');P.see()};
+const halfOf=(e,b)=>{const r=b.getBoundingClientRect();return e.clientY>r.top+r.height/2};
+const reset=()=>{pin.value='  ';try{pin.setSelectionRange(2,2)}catch(e){}};
+Object.entries(games).forEach(([k,g])=>{$('g'+k).onclick=e=>{const b=e.target.closest('button');if(!b)return;g.tap(b.dataset.p,halfOf(e,b));P=g;parea.replaceChildren(g.box);play.hidden=false;reset();pin.focus({preventScroll:true});sizePlay();g.draw();g.see()};
+g.box.onclick=e=>{const b=e.target.closest('button');pin.focus({preventScroll:true});if(!b)return;g.tap(b.dataset.p,halfOf(e,b));g.draw();g.see()};g.box.addEventListener('mousedown',e=>e.preventDefault())});
+const shut=()=>{const g=P;P=null;play.hidden=true;pin.blur();if(g)g.draw();setTimeout(()=>dispatchEvent(new Event('resize')),350)};
+play.querySelector('.done').onclick=shut;play.querySelector('.help').onclick=()=>{pin.focus({preventScroll:true});P?.help()};
+pin.addEventListener('input',e=>{if(!P)return;const v=pin.value,x=v.trim();if(v.length<2&&!x)P.back();else if(x){const c=x[x.length-1].toUpperCase();if(/[A-Z]/.test(c))P.type(c);else if(/\\p{L}/u.test(c)){pclue.textContent='Please change your keyboard to English (ABC).'}}reset()});
+pin.addEventListener('keydown',e=>{if(!P)return;const m={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];if(m){e.preventDefault();e.stopPropagation();P.move(...m)}else if(e.key=='Escape')shut();else if(e.key=='Enter'||e.key=='Tab'){e.preventDefault();P.next();P.draw();P.see()}});
+if(vv){vv.addEventListener('resize',sizePlay);vv.addEventListener('scroll',sizePlay)}addEventListener('resize',sizePlay);
 /* logic puzzle: one solution only */
 const who={Aruzhan:'reading',Ermek:'cooking',Aigerim:'guitar',Syrym:'running'},plans=['running','reading','cooking','guitar'];
 const drawLg=()=>{$('lg').innerHTML=Object.keys(who).map(n=>`<div class="lgr"><b>${n}</b>${plans.map(p=>`<button data-n="${n}" data-p="${p}" aria-pressed="${S.lg[n]==p}">${p}</button>`).join('')}</div>`).join('')};
@@ -158,6 +198,7 @@ head=one[one.index("html=f'''")+9:one.index("<style>{css}")]
 head=re.sub(r'<meta name="claude:search".*?>\n','<meta name="claude:search" content="ParaQ Times is the page-turning English newspaper of Bilim-Innovation Lyceum. Issue 2, Start again: a story about plans, caring for the school, a true teacher story, opinion phrases, a debate, the personal essay, scanwords and a logic puzzle.">\n',head)
 head=head.replace('Issue 1: Who am I?','Issue 2: Start again').replace('Playfair+Display:ital,wght@0,700;0,800;1,700&','Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&')
 foot=one[one.index('<body>\n<svg'):one.index("</body></html>'''")]
+foot=foot.replace('<body>','<body>\n<div id="play" role="dialog" aria-label="Scanword" hidden><div class="bar"><button class="done" type="button">Done</button><p aria-live="polite"></p><button class="help" type="button">Help</button><input type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next" aria-label="Type a letter"></div><div class="area"></div></div>',1)
 html=head+'<style>'+css+'</style>\n</head>\n'+foot.replace('{body}',body).replace('{lib}',lib).replace('{js}',js)+'</body></html>'
 assert 'Issue 1' not in html
 open(sys.argv[1],'w').write(html);print(len(html)//1024,'KB')
