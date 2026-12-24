@@ -15,9 +15,9 @@ if(M=='pages'){const A=+process.argv[3],B=+process.argv[4];await go(A);for(let i
 if(M=='swipe'){const s=await c.newCDPSession(p),T=(t,x)=>s.send('Input.dispatchTouchEvent',{type:t,touchPoints:t=='touchEnd'?[]:[{x,y:300}]});
   const sw=async(name,a,z,ms)=>{await T('touchStart',a);for(let i=1;i<=8;i++){await T('touchMove',a+(z-a)*i/8);if(ms)await p.waitForTimeout(ms)}await T('touchEnd');await p.waitForTimeout(1300);console.log(name,await num())};
   await go(4);await sw('slow fwd (5)',330,40,30);await sw('fast fwd (6)',330,60,0);await sw('back (5)',40,330,30);await sw('tiny (5)',200,190,20);
-  await p.tap('.toc');await p.waitForTimeout(1300);console.log('contents (2)',await num());await go(26);await p.tap('.backp .b');await p.waitForTimeout(1300);console.log('front (1)',await num());
-  for(const i of[1,6,10]){await go(2);const want=await p.textContent(`#toc button:nth-child(${i}) em`);await p.tap(`#toc button:nth-child(${i})`);await p.waitForTimeout(1400);console.log('toc',i,want,'->',await num())}}
-if(M=='scan'){for(const[k,pg]of[['a',22],['b',23]]){await go(pg);await p.waitForTimeout(500);await p.screenshot({path:O+'scan_'+k+'1.png'});
+  await p.tap('.toc');await p.waitForTimeout(1300);console.log('contents (2)',await num());await go(30);await p.tap('.backp .b');await p.waitForTimeout(1300);console.log('front (1)',await num());
+  for(const i of[1,4,7,11]){await go(2);const want=await p.textContent(`#toc button:nth-child(${i}) em`);await p.tap(`#toc button:nth-child(${i})`);await p.waitForTimeout(1400);console.log('toc',i,want,'->',await num())}}
+if(M=='scan'){for(const[k,pg]of[['a',26],['b',27]]){await go(pg);await p.waitForTimeout(500);await p.screenshot({path:O+'scan_'+k+'1.png'});
   const D=await p.evaluate(()=>{const t=[...document.scripts].map(s=>s.textContent).find(t=>t.includes('const scans='));return JSON.parse(t.match(/const scans=(\{.*?\});\n/s)[1])}),W=D[k].words;
   const hint=()=>p.textContent('#play .bar p'),letters=()=>p.$$eval('#play .area b',x=>x.map(e=>e.textContent).join(''));
   const pick=async w=>{const q=`#play [data-p="${w[1]},${w[2]}"]`;for(let n=0;n<4;n++){await p.tap(q);const h=await hint();if(h.includes((w[3]?'down':'across'))&&h.includes(w[0].length+' letters'))return}console.log('NOT SELECTED',w[0])};
@@ -36,11 +36,11 @@ if(M=='scan'){for(const[k,pg]of[['a',22],['b',23]]){await go(pg);await p.waitFor
   console.log('closed, page',await num(),'| letters on the page',await p.$$eval(`#g${k} .ok`,x=>x.length));await go(pg);await p.waitForTimeout(400);console.log('saved after reopening:',await p.$$eval(`#g${k} .ok`,x=>x.length));
   const s=await c.newCDPSession(p),T=(t,x)=>s.send('Input.dispatchTouchEvent',{type:t,touchPoints:t=='touchEnd'?[]:[{x,y:300}]});await T('touchStart',300);for(let i=1;i<9;i++){await T('touchMove',300-i*25);await p.waitForTimeout(16)}await T('touchEnd');await p.waitForTimeout(1200);console.log('swipe over the squares -> page',await num(),'| opened by mistake:',await p.isVisible('#play'))}}
 if(M=='inter'){await go(6);for(const v of['well','ill','lost']){await p.tap(`#doc [data-v=${v}]`);await chk('doc '+v)}
-  await go(15);for(let i=0;i<4;i++){for(const a of[1,2,3]){await p.tap(`#spO button:nth-child(${a})`);await chk('sp'+i+a)}if(!await p.isVisible('#spN'))console.log('NO NEXT',i);await p.screenshot({path:O+'sp'+i+'.png'});await p.tap('#spN')}
-  await go(17);for(const v of['yes','no','mid']){await p.tap(`#vote [data-v=${v}]`);await chk('vote '+v)}await p.screenshot({path:O+'vote.png'});
-  await go(24);for(let i=0;i<3;i++){await p.tap('#lgH');await chk('hint')}await p.tap('#lgB');console.log(await p.textContent('#lgF'));
+  await go(19);for(let i=0;i<4;i++){for(const a of[1,2,3]){await p.tap(`#spO button:nth-child(${a})`);await chk('sp'+i+a)}if(!await p.isVisible('#spN'))console.log('NO NEXT',i);await p.screenshot({path:O+'sp'+i+'.png'});await p.tap('#spN')}
+  await go(21);for(const v of['yes','no','mid']){await p.tap(`#vote [data-v=${v}]`);await chk('vote '+v)}await p.screenshot({path:O+'vote.png'});
+  await go(28);for(let i=0;i<3;i++){await p.tap('#lgH');await chk('hint')}await p.tap('#lgB');console.log(await p.textContent('#lgF'));
   const set=async l=>{for(const[n,q]of l)await p.tap(`#lg [data-n=${n}][data-p=${q}]`);await p.tap('#lgB');console.log(await p.textContent('#lgF'));await chk('lg')};
   await set([['Aruzhan','running'],['Ermek','cooking'],['Aigerim','guitar'],['Syrym','reading']]);await set([['Aruzhan','reading'],['Syrym','running']]);await p.screenshot({path:O+'lg.png'});
-  for(const pg of[4,5,8,11,12,20]){await go(pg);const l=await p.$$(`.in[aria-label="Page ${pg}"] .g`);if(!l.length)console.log('no words on',pg);for(const e of l){await e.tap();if(!await p.isVisible('#def'))console.log('NO DEF',pg)}}console.log('words ok')}
-if(wide){await go(1);await p.screenshot({path:O+'w1.png'});for(const n of[2,8,22,24]){await go(n);await chk('wide '+n);await p.screenshot({path:O+'w'+n+'.png'})}console.log('wide',await num())}
+  for(const pg of[4,5,8,11,12,14,15,16,24]){await go(pg);const l=await p.$$(`.in[aria-label="Page ${pg}"] .g`);if(!l.length)console.log('no words on',pg);for(const e of l){await e.tap();if(!await p.isVisible('#def'))console.log('NO DEF',pg)}}console.log('words ok')}
+if(wide){await go(1);await p.screenshot({path:O+'w1.png'});for(const n of[2,8,14,16,26,28]){await go(n);await chk('wide '+n);await p.screenshot({path:O+'w'+n+'.png'})}console.log('wide',await num())}
 console.log(M,'errors',JSON.stringify(er));await b.close()})().catch(e=>{console.log('FAIL',M,e.message.slice(0,300));process.exit(1)});
