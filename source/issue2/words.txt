@@ -1,0 +1,600 @@
+AGE|How old you are
+AGO|Two days …
+AIR|We breathe it
+ALL|Everybody
+AND|Black … white
+ANT|🐜
+ANY|Have you got … milk?
+APE|A big monkey
+ARM|💪
+ART|🎨
+ASK|Not answer
+ATE|Past of eat
+BAD|Not good
+BAG|🎒
+BAT|🦇
+BED|🛏️
+BEE|🐝
+BIG|Not small
+BOX|📦
+BOY|👦
+BUS|🚌
+BUT|Small … strong
+BUY|Not sell
+CAN|I … swim
+CAP|🧢
+CAR|🚗
+CAT|🐈
+COW|🐄
+CRY|😭
+CUP|☕
+CUT|✂️
+DAD|Father
+DAY|24 hours
+DID|Past of do
+DOG|🐕
+DRY|Not wet
+EAR|👂
+EAT|🍽️ Have food
+EGG|🥚
+END|Last part
+EYE|👁️
+FAN|He loves a team
+FAR|Not near
+FAT|Not thin
+FEW|Not many
+FLY|What birds do
+FOX|🦊
+FUN|A good time
+GET|Give and …
+GOT|Past of get
+GUM|You chew it
+HAD|Past of have
+HAT|🎩
+HEN|🐔 Mother
+HER|Not his
+HIM|Not her
+HIS|Not her
+HIT|A big song
+HOT|Not cold
+HOW|… are you?
+ICE|🧊
+ILL|Not well
+JAM|Sweet, on bread
+JOB|A doctor's is hard
+KEY|🔑
+KID|A child
+LEG|🦵
+LET|…'s go!
+LIE|Not the truth
+LOT|A … of people
+LOW|Not high
+MAN|👨
+MAP|🗺️
+MAY|After April
+MEN|Man, man, man
+MET|Past of meet
+MIX|Put together
+MOM|Dad and …
+NET|Fish are in it
+NEW|Not old
+NOT|To be or … to be
+NOW|At this moment
+NUT|🥜
+OIL|🛢️
+OLD|Not new
+ONE|1️⃣
+OUR|We, us, …
+OUT|Not in
+OWL|🦉
+OWN|My … room
+PAY|Give money
+PEN|🖊️
+PET|A cat at home
+PIE|🥧
+PIG|🐖
+POT|You cook in it
+PUT|Take, not …
+RAN|Past of run
+RED|🟥
+RUN|🏃
+SAD|😢
+SAT|Past of sit
+SAW|Past of see
+SAY|Speak a word
+SEA|🌊
+SEE|Use your eyes
+SET|Two in tennis
+SHE|He or …
+SHY|Not brave with people
+SIT|Not stand
+SIX|6️⃣
+SKY|Blue, over us
+SON|Not a daughter
+SUN|☀️
+TEA|🍵
+TEN|🔟
+THE|A, an, …
+TIE|👔
+TIP|Good advice
+TOE|Part of a foot
+TOO|Me …!
+TOP|⬆️ Highest part
+TOY|🧸
+TRY|Do your best
+TWO|2️⃣
+USE|… your head!
+VAN|🚐
+WAR|Not peace
+WAS|Past of is
+WAY|The … home
+WET|Not dry
+WHO|Which person?
+WHY|Because …
+WIN|🏆
+YES|Not no
+YET|Not …
+YOU|Not me
+ZOO|Animals live there
+ABLE|Can = be … to
+ALSO|Too
+AREA|Part of a city
+ARMY|Soldiers
+AUNT|Mum's sister
+AWAY|Go …!
+BABY|👶
+BACK|Not front
+BALL|⚽
+BAND|They play music
+BANK|🏦
+BEAR|🐻
+BEAT|Win against
+BELL|🔔
+BEST|Good, better, …
+BIKE|🚲
+BIRD|🐦
+BLUE|🟦
+BOAT|⛵
+BODY|Head, arms, legs
+BONE|🦴
+BOOK|📖
+BOOT|🥾
+BORN|I was … in May
+BOSS|He is over you
+BUSY|Not free
+CAKE|🎂
+CALL|📞
+CAME|Past of come
+CARD|🃏
+CARE|Take …!
+CITY|🏙️
+CLUB|Chess …
+COAT|🧥
+COLD|🥶
+COME|Not go
+COOK|👨‍🍳
+COOL|Great!
+COST|How much does it …?
+DATE|📅
+DEAR|… friend,
+DEEP|Not shallow
+DESK|You sit at it
+DOOR|🚪
+DOWN|⬇️
+DRAW|✏️ Make a picture
+DUCK|🦆
+EACH|Every one
+EARN|Get for your work
+EAST|Not west
+EASY|Not hard
+EDGE|The side of a table
+ELSE|Anything …?
+EVEN|2, 4, 6 are …
+EXAM|A big test
+EXIT|The way out
+FACE|😀
+FACT|It's true
+FAIL|Not pass
+FALL|🍂
+FARM|🚜
+FAST|Not slow
+FEAR|😱
+FEEL|How do you …?
+FEET|🦶🦶
+FILM|🎬
+FIND|Lose and …
+FIRE|🔥
+FISH|🐟
+FIVE|5️⃣
+FLAG|🚩
+FLAT|Home in a big building
+FOOD|Bread, rice, meat
+FOOT|🦶
+FOUR|4️⃣
+FREE|You don't pay
+FROG|🐸
+FULL|Not empty
+GAME|🎮
+GAVE|Past of give
+GIFT|🎁
+GIRL|👧
+GOAL|🥅
+GOAT|🐐
+GOLD|🥇
+GOOD|👍
+GREY|Black + white
+HAIR|💇
+HALF|½
+HAND|✋
+HARD|Not easy
+HATE|Not love
+HEAD|Your hat is on it
+HEAR|Use your ears
+HELP|🆘
+HERE|Not there
+HERO|A very brave person
+HIGH|Not low
+HILL|A small mountain
+HOLD|Have in your hand
+HOME|🏠
+HOPE|Wait for good things
+HOUR|60 minutes
+IDEA|💡
+IRON|A hard metal
+JOKE|It makes you laugh
+JUMP|Up in the air!
+KEEP|Not give away
+KIND|Nice, helpful
+KING|👑
+KISS|💋
+KNEE|Middle of your leg
+KNOW|Have in your head
+LAKE|Water, land around
+LAMP|It gives light
+LAND|Not sea
+LAST|Not first
+LATE|Not early
+LAZY|Doesn't like work
+LEAF|🍃
+LEFT|⬅️
+LESS|Not more
+LIFE|Birth to death
+LINE|➖
+LION|🦁
+LIST|📋
+LIVE|I … in Oral
+LONG|Not short
+LOOK|👀
+LOSE|Not win
+LOST|Past of lose
+LOUD|Not quiet
+LOVE|❤️
+LUCK|Good …!
+MAIN|Most important
+MAKE|… a cake
+MANY|How … books?
+MEAL|Lunch is one
+MEAN|Not kind
+MEAT|🥩
+MEET|… new friends
+MILK|🥛
+MIND|You think with it
+MINE|Not yours
+MISS|Not catch the bus
+MOON|🌙
+MORE|Not less
+MOST|More, the …
+MOVE|Don't …!
+MUCH|How … is it?
+NAME|What's your …?
+NEAR|Not far
+NECK|Under your head
+NEED|You must have it
+NEWS|📰
+NEXT|After this one
+NICE|… to meet you!
+NINE|9️⃣
+NOON|12:00
+NOSE|👃
+NOTE|A short message
+ONCE|One time
+ONLY|Just
+OPEN|Not closed
+OVEN|You bake in it
+OVER|Game …!
+PAGE|This is one!
+PAIN|It hurts!
+PAIR|👟👟
+PARK|Trees in a city
+PART|Not all
+PAST|Not future
+PEAR|🍐
+PLAN|You make it first
+PLAY|▶️
+POEM|Abai wrote one
+POOL|🏊
+POOR|Not rich
+POST|A blog …
+RACE|🏁
+RAIN|🌧️
+READ|You do it now
+REAL|Not fake
+REST|Stop and relax
+RICE|🍚
+RICH|Has a lot of money
+RIDE|… a horse
+RING|💍
+ROAD|🛣️
+ROCK|🪨
+ROOM|Part of a house
+ROSE|🌹
+RULE|You can't break it
+SAFE|Not in danger
+SALE|Low prices!
+SALT|🧂
+SAME|Not different
+SAND|🏖️
+SAVE|Not spend
+SEAT|💺
+SEED|A plant starts here
+SELL|Not buy
+SEND|… a message
+SHIP|🚢
+SHOE|👞
+SHOP|🛒
+SHOW|… me!
+SICK|🤒
+SIDE|Left or right …
+SING|🎤
+SITE|Web…
+SIZE|S, M, L
+SKIN|All over your body
+SLOW|🐢
+SNOW|❄️
+SOAP|🧼
+SOCK|🧦
+SOFT|Not hard
+SOME|… people
+SONG|🎵
+SOON|In a short time
+SOUP|🍲
+STAR|⭐
+STAY|Not go
+STEP|👣
+STOP|🛑
+SURE|Yes, of course!
+SWIM|🏊
+TAKE|Not give
+TALK|💬
+TALL|Not short
+TAXI|🚕
+TEAM|Eleven in football
+TELL|… me a story
+TENT|⛺
+TERM|Part of a school year
+TEST|A small exam
+TEXT|You read it
+THEN|First …, … that
+TIDY|Not messy
+TIME|⏰
+TIRE|Make tired
+TOLD|Past of tell
+TOOL|🔨
+TOUR|A trip to see places
+TOWN|A small city
+TREE|🌳
+TRIP|🧳
+TRUE|✅ Not false
+TURN|It's your …!
+TYPE|⌨️
+UGLY|Not beautiful
+UNIT|Part of a book
+USED|Not new
+VERY|Good, … good
+VIEW|You see it from a window
+WAIT|⏳
+WAKE|… up!
+WALK|🚶
+WALL|A room has four
+WANT|Wish for
+WARM|Not cold
+WASH|🧽
+WAVE|👋
+WEAK|Not strong
+WEAR|… a coat
+WEEK|7 days
+WELL|Very …!
+WENT|Past of go
+WEST|Not east
+WIDE|Not narrow
+WIFE|Not husband
+WILD|A wolf is …
+WIND|🌬️
+WISE|Knows a lot
+WISH|🌠
+WOLF|🐺
+WOOD|🪵
+WORD|"Hello" is one
+WORK|Your job
+WRITE|✍️
+YEAR|12 months
+ZERO|0️⃣
+AGAIN|One more time
+ALARM|It wakes you up
+ALONE|With nobody
+ANGRY|😠
+APPLE|🍎
+ARROW|➡️
+BOARD|A teacher writes here
+BREAD|🍞
+BRAIN|🧠
+BRAVE|Not afraid
+CHAIR|🪑
+CHESS|♟️
+CLASS|7A is a …
+CLEAN|Not dirty
+CLEAR|Easy to see
+CLOCK|🕰️
+CLOUD|☁️
+DANCE|💃
+DREAM|💭 In your sleep
+DRESS|👗
+DRINK|🥤
+DRIVE|… a car
+EARLY|Not late
+EARTH|🌍
+EIGHT|8️⃣
+ENTER|Go in
+FLOOR|You walk on it
+FRUIT|🍇🍌🍊
+GLASS|🥃
+GRASS|Green, cows eat it
+GREEN|🟩
+HAPPY|😊
+HEART|❤️ It beats
+HORSE|🐎
+HOTEL|🏨
+HOUSE|🏡
+LEARN|Get knowledge
+LEMON|🍋
+LIGHT|Not dark
+LUNCH|Meal at 1 p.m.
+MAGIC|🪄
+METAL|Iron is one
+MONEY|💰
+MONTH|May is one
+MOUSE|🐭
+MUSIC|🎶
+NEVER|Not once
+NIGHT|🌃
+NOISE|Not silence
+NURSE|Works with a doctor
+OCEAN|Very big sea
+ONION|🧅
+ORDER|1, 2, 3 is in …
+OTHER|Not this one
+PAPER|📄
+PARTY|🎉
+PEACE|🕊️
+PHONE|📱
+PHOTO|📷
+PIANO|🎹
+PILOT|👨‍✈️
+PIZZA|🍕
+PLANE|✈️
+PLANT|🪴
+PLATE|Food is on it
+QUIET|🤫
+RADIO|📻
+READY|Steady, go!
+RIVER|Zhaiyk is one
+ROBOT|🤖
+ROUND|⭕
+RULER|📏
+SALAD|🥗
+SCORE|2–0 is a …
+SEVEN|7️⃣
+SHEEP|🐑
+SHIRT|👕
+SLEEP|😴
+SMART|Clever
+SMILE|🙂
+SNAKE|🐍
+SPOON|🥄
+SPORT|Judo is a …
+STAIR|One step up
+START|Not finish
+STONE|A small rock
+STORE|A shop
+STORY|Aldar Kose is in one
+STUDY|📚
+SUGAR|It's sweet
+SWEET|🍬
+TABLE|Eat at it
+TIGER|🐯
+TIRED|😫
+TITLE|A book's name
+TODAY|Not tomorrow
+TOOTH|🦷
+TRAIN|🚆
+TRUTH|Not a lie
+UNCLE|Dad's brother
+UNDER|Not over
+VOICE|You sing with it
+WATCH|⌚
+WATER|💧
+WHALE|🐋
+WHITE|⬜
+WORLD|🗺️ All countries
+YOUNG|Not old
+ANSWER|Not question
+ARTIST|👩‍🎨
+AUTUMN|🍁
+BANANA|🍌
+BRIDGE|🌉
+CAMERA|📸
+CARROT|🥕
+CASTLE|🏰
+CHEESE|🧀
+CIRCLE|🔵
+DINNER|Evening meal
+DOCTOR|👨‍⚕️
+ERASER|It removes pencil
+FAMILY|👨‍👩‍👧
+FATHER|Dad
+FLOWER|🌸
+FOREST|🌲🌲🌲
+FRIEND|You like and trust him
+GARDEN|Flowers grow here
+GUITAR|🎸
+HEALTH|Sport is good for it
+ISLAND|🏝️
+LESSON|40 minutes at school
+LETTER|✉️
+MARKET|Buy apples here
+MEMORY|You remember with it
+MINUTE|60 seconds
+MIRROR|🪞
+MOTHER|Mum
+NATURE|Trees, rivers, animals
+NUMBER|🔢
+ORANGE|🍊
+PARENT|Mum or dad
+PENCIL|✏️
+PEOPLE|One person, two …
+POTATO|🥔
+RABBIT|🐰
+RESULT|You get it at the end
+SCHOOL|🏫
+SECRET|🤐
+SILVER|🥈
+SISTER|Not brother
+SPRING|🌷
+STREET|Abai … in a city
+SUMMER|☀️ Season
+TICKET|🎫
+TOMATO|🍅
+TRAVEL|See the world
+WINDOW|🪟
+WINNER|🥇 Person
+WINTER|⛄
+YELLOW|🟨
+IN|Not out
+ON|Not off
+UP|⬆️
+GO|🟢
+NO|❌
+WE|You and I
+ME|Not you
+SO|Because → …
+TO|From A … B
+IT|He, she, …
+AT|… home
+MY|I → …
+US|We → …
+OK|👌
+IF|… I were rich
+TV|📺
+HE|She or …
+DO|… your homework!
+AM|I …
