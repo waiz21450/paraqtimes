@@ -61,7 +61,7 @@ pg('navy oly','<p class="kick">6, 7 and 8 January</p><h1>Good luck, Olympians!</
 
 ev=priv.get('events')
 rows=''.join(f'<tr><th>{d}</th><td>{e}</td><td>{r}</td></tr>' for d,e,r in ev) if ev else ''.join(f'<tr><th>{d}</th><td class="wait">coming soon</td><td class="wait">…</td></tr>' for d in 'Monday Tuesday Wednesday Thursday Friday Saturday'.split())
-pg('','<h1>Next week at school</h1><p class="lead">11–16 January</p><p>Look, plan, get ready. Your future self says thank you.</p><table class="wk"><thead><tr><th>Day</th><th>What\'s on</th><th>Get ready</th></tr></thead><tbody>'+rows+'</tbody></table><p class="tip"><b>Word of the week: deadline.</b> The last day or time to finish something. "The deadline is Friday" means Friday, not Saturday morning.</p>',W)
+pg('','<h1>Next week at school</h1><p class="lead">11–16 January</p><p>One big thing starts this week, and another one is coming. Look, plan, get ready.</p><table class="wk"><thead><tr><th>When</th><th>What\'s on</th><th>Get ready</th></tr></thead><tbody>'+rows+'</tbody></table><p class="tip"><b>Word of the week: deadline.</b> The last day or time to finish something. "The deadline is Friday" means Friday, not Saturday morning.</p>',W)
 
 scan=lambda k,t:pg('blue scan',f'<h2>{t}</h2><div class="sw" id="g{k}"></div><p class="clue">Tap any square and type.</p>',G)
 scan('a','Scanword 1');scan('b','Scanword 2')
