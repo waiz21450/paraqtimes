@@ -1,0 +1,10 @@
+/* Kazakh text runs longer than English */
+body{font-size:15.5px}h1{font-size:30px}h2{font-size:23.5px}.full h1{font-size:34px}.lead{font-size:17.5px}.pull{font-size:20.5px}h1,h2,h3,p,li,dd,button{overflow-wrap:break-word}
+#bar .toc{padding:0 13px}.oly h1{font-size:33px}.bata{margin-top:8px!important;font-style:italic}
+section[aria-label="20-бет"] .ph{height:290px;background-position:50% 2%}.half h1{font-size:29px}
+.card h1{font-size:35px}.lgr{grid-template-columns:62px repeat(4,1fr)}
+section[aria-label="6-бет"] h2{margin-bottom:6px}section[aria-label="6-бет"] li{margin-bottom:4px}section[aria-label="6-бет"] #docF{margin:8px 0;font-size:16.5px;line-height:1.35}
+section[aria-label="4-бет"] .c{font-size:15.1px;line-height:1.46}
+.oly h1{font-size:30px!important}section[aria-label="24-бет"] .c{font-size:15px;line-height:1.42}.oly .luck{margin:10px 0;padding:10px 14px}
+section[aria-label="28-бет"] .c{font-size:14.8px;line-height:1.36}section[aria-label="28-бет"] .cl{margin:4px 0 8px}section[aria-label="28-бет"] .cl li{margin-bottom:2px}section[aria-label="28-бет"] .lgr button{height:33px}section[aria-label="28-бет"] .lgr{margin-bottom:4px;font-size:14.2px}section[aria-label="28-бет"] .fb{margin:5px 0 0}
+.card .say{max-width:200px}
